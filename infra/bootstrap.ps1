@@ -76,8 +76,39 @@ Copy-Item docs/ci.yml.with-e2e .github/workflows/ci.yml -Force
 
 # 5. Git repo + GitHub repo
 Step "Preparing the git repository"
-if (-not (Test-Path .git)) {
-  git init -b main | Out-Null
+git config core.autocrlf false
+if (-not (Test-Path .git)) { git init -b main | Out-Null }
+$full = "$GitHubOwner/$GitHubRepo"
+& gh repo view $full *> $null
+$repoExists = ($LASTEXITCODE -eq 0)
+if (-not $repoExists) {
+  $vis = if ($Private) { "--private" } else { "--public" }
+  $ok = Read-Host "GitHub repo $full does not exist. Create it ($vis)? [y/N]"
+  if ($ok -ne "y") { throw "Stopped. If the repo has another name, run again with -GitHubRepo <name>." }
+  & gh repo create $full $vis
+  if ($LASTEXITCODE -ne 0) { throw "gh repo create failed" }
+}
+$url = "https://github.com/$full.git"
+if (git remote | Select-String -Quiet "^origin$") { git remote set-url origin $url } else { git remote add origin $url }
+
+# If GitHub already has history, put this folder's state on top of it (nothing on GitHub is lost).
+$base = $null
+if ($repoExists) {
+  & git fetch origin
+  if ($LASTEXITCODE -ne 0) { throw "git fetch failed" }
+  $def = (& gh repo view $full --json defaultBranchRef -q .defaultBranchRef.name)
+  foreach ($b in @("main", $def)) {
+    if ($b) { & git rev-parse --verify --quiet "origin/$b" *> $null; if ($LASTEXITCODE -eq 0) { $base = "origin/$b"; break } }
+  }
+}
+git checkout -B main 2>$null | Out-Null
+if ($base) {
+  & git merge-base --is-ancestor $base HEAD *> $null
+  if ($LASTEXITCODE -ne 0) {
+    Write-Host "Placing this folder on top of $base (GitHub history kept)."
+    & git rev-parse --verify --quiet HEAD *> $null
+    if ($LASTEXITCODE -eq 0) { git reset --soft $base | Out-Null } else { git reset $base | Out-Null }
+  }
 }
 git add -A
 git update-index --chmod=+x infra/deploy.sh infra/prepare_lambda_source.sh 2>$null
@@ -86,18 +117,9 @@ foreach ($bad in @("extension.pem", ".env")) {
   if ($tracked -contains $bad) { throw "$bad would be committed - stop. Check .gitignore." }
 }
 & git diff --cached --quiet
-if ($LASTEXITCODE -ne 0) { git commit -m "CyberSentinel: Lambda + CloudFront deploy with GitHub OIDC" | Out-Null }
-
-$full = "$GitHubOwner/$GitHubRepo"
-& gh repo view $full *> $null
 if ($LASTEXITCODE -ne 0) {
-  $vis = if ($Private) { "--private" } else { "--public" }
-  $ok = Read-Host "GitHub repo $full does not exist. Create it ($vis)? [y/N]"
-  if ($ok -ne "y") { throw "Stopped: create the repo, then run this again." }
-  & gh repo create $full $vis --source . --remote origin
-  if ($LASTEXITCODE -ne 0) { throw "gh repo create failed" }
-} elseif (-not (git remote | Select-String -Quiet "^origin$")) {
-  git remote add origin "https://github.com/$full.git"
+  git commit -q -m "CyberSentinel: Lambda + CloudFront deploy with GitHub OIDC"
+  if ($LASTEXITCODE -ne 0) { throw "git commit failed (set git user.name / user.email?)" }
 }
 
 # 6. Secret + variables used by the deploy job
@@ -112,6 +134,7 @@ Step "Ready"
 $go = Read-Host "Push to GitHub main now? This starts tests and the AWS deployment. [y/N]"
 if ($go -eq "y") {
   git push -u origin main
+  if ($LASTEXITCODE -ne 0) { throw "git push failed" }
   Write-Host "`nWatching the pipeline (Ctrl+C to stop watching; it keeps running)..."
   Start-Sleep -Seconds 8
   & gh run watch --repo $full --exit-status
