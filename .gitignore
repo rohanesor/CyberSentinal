@@ -1,0 +1,49 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Raw ML datasets (documentation and test fixtures remain tracked)
+backend/data/*
+!backend/data/README.md
+
+# AWS SAM and local deployment packages
+.aws-sam/
+lambda-package/
+.lambda-source/
+*.zip
+*.tgz
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# JavaScript tooling
+node_modules/
+
+# Logs
+*.log
+
+# Local-only folders
+_backup-*/
+_design_drafts/
+firstmate/
+*.crx
+e2e/test-results/

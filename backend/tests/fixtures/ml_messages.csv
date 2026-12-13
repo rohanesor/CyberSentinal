@@ -1,0 +1,21 @@
+text,label
+"URGENT verify your password immediately",phishing
+"Your account will be suspended click here",phishing
+"Confirm your banking credentials now",phishing
+"Action required enter your login credentials",phishing
+"Security alert provide your verification code",phishing
+"Payment failed update your credit card number",phishing
+"Final warning restore your account access",phishing
+"Verify your identity to avoid termination",phishing
+"Share your OTP to authorize this transaction",phishing
+"Your mailbox expires today confirm your password",phishing
+"Your monthly statement is available",benign
+"Meeting scheduled for tomorrow afternoon",benign
+"Your order has shipped and arrives Friday",benign
+"The project documentation was updated",benign
+"Lunch with the design team is confirmed",benign
+"Your requested support ticket was resolved",benign
+"The quarterly report is attached for review",benign
+"Welcome to the community newsletter",benign
+"Your calendar invitation has been accepted",benign
+"The library book is due next week",benign

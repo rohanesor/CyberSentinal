@@ -1,0 +1,31 @@
+{
+  "name": "cybersentinel",
+  "version": "0.1.0",
+  "description": "Thin Node.js client for the CyberSentinel explainable threat-analysis API",
+  "type": "module",
+  "bin": {
+    "cybersentinel": "bin/cybersentinel.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check bin/cybersentinel.js && node --check src/cli.js && node --check src/api.js && node --check src/output.js"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rohanesor/CyberSentinal.git",
+    "directory": "npm-cli"
+  },
+  "bugs": {
+    "url": "https://github.com/rohanesor/CyberSentinal/issues"
+  }
+}

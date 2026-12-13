@@ -1,0 +1,8 @@
+* text=auto
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.wasm binary
+*.traineddata binary
+*.gz binary
+*.joblib binary

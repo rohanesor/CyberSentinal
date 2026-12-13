@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07090d">
+    <!-- Set content to the deployed API origin when the API is not same-origin. -->
+    <meta name="cybersentinel-api-base" content="">
+    <title>CyberSentinel — Analyze before you trust</title>
+    <meta
+      name="description"
+      content="Paste a suspicious message or link. CyberSentinel explains the phishing and social-engineering risk in seconds."
+    >
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#analysis-form">Skip to threat analysis</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./" aria-label="CyberSentinel home">
+          <img class="brand-mark" src="logo.svg" alt="" width="36" height="36">
+          <span class="brand-name">Cyber<span>Sentinel</span></span>
+        </a>
+        <nav class="header-links" aria-label="Product">
+          <a href="#how">How it works</a>
+          <a href="#clients">Extension &amp; CLI</a>
+        </nav>
+        <div id="service-status" class="service-status status-checking" role="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="service-status-text">Checking service</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true">&gt;</span> phishing &amp; scam detection</p>
+          <h1 id="page-title">Analyze before<br>you <em>trust.</em></h1>
+          <p class="hero-lede">
+            Paste a suspicious SMS, email or chat message — and the link if there is one.
+            CyberSentinel scores the risk and shows exactly <strong>why</strong>.
+          </p>
+          <ul class="hero-points" aria-label="What you get">
+            <li><span aria-hidden="true">01</span>Risk score and verdict</li>
+            <li><span aria-hidden="true">02</span>Evidence you can read</li>
+            <li><span aria-hidden="true">03</span>Links are never opened</li>
+          </ul>
+        </div>
+
+        <section class="console input-panel" aria-labelledby="input-title">
+          <div class="console-bar">
+            <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <h2 id="input-title">new_scan</h2>
+            <output id="character-count" for="message-input">0 / 100,000</output>
+          </div>
+
+          <form id="analysis-form" novalidate>
+            <div class="samples" role="group" aria-label="Load a sample">
+              <span class="samples-label">Try:</span>
+              <button id="example-button" class="chip" type="button" data-sample="kyc">Bank KYC SMS</button>
+              <button class="chip" type="button" data-sample="delivery">Fake delivery</button>
+              <button class="chip" type="button" data-sample="ceo">Boss gift cards</button>
+              <button class="chip" type="button" data-sample="arrest">"Digital arrest"</button>
+              <button class="chip" type="button" data-sample="safe">Normal message</button>
+            </div>
+
+            <div class="field-group">
+              <label for="message-input">Suspicious message</label>
+              <textarea
+                id="message-input"
+                name="text"
+                rows="7"
+                maxlength="100000"
+                spellcheck="false"
+                aria-describedby="message-help"
+                placeholder="Paste the message exactly as you received it…"
+              ></textarea>
+              <p id="message-help" class="field-help">
+                Remove real passwords or OTPs before pasting if you can.
+              </p>
+            </div>
+
+            <div class="field-group">
+              <label for="url-input">Link <span class="optional">optional</span></label>
+              <div class="url-field">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+                <input
+                  id="url-input"
+                  name="url"
+                  type="url"
+                  maxlength="2083"
+                  inputmode="url"
+                  autocomplete="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  aria-describedby="url-help"
+                  placeholder="https://example.com/login"
+                >
+              </div>
+              <p id="url-help" class="field-help safety-note">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+                We read the link's structure only. We never visit it.
+              </p>
+            </div>
+
+            <div id="form-error" class="inline-error" role="alert" hidden></div>
+
+            <div class="form-actions">
+              <button id="analyze-button" class="button button-primary" type="submit">
+                <span class="button-label">Analyze Threat</span>
+                <span class="loading-spinner" aria-hidden="true"></span>
+              </button>
+              <button id="clear-button" class="button button-secondary" type="button">Clear</button>
+            </div>
+          </form>
+        </section>
+      </section>
+
+      <section class="analysis-section" aria-labelledby="result-section-title">
+        <h2 id="result-section-title" class="sr-only">Analysis result</h2>
+        <div id="result-announcer" class="sr-only" aria-live="polite"></div>
+
+        <div id="empty-state" class="panel empty-state">
+          <div class="radar" aria-hidden="true"><span></span></div>
+          <div>
+            <h3>Waiting for something suspicious</h3>
+            <p>Paste a message or pick a sample above. Results appear here.</p>
+          </div>
+        </div>
+
+        <div id="loading-state" class="panel loading-state" aria-live="polite" hidden>
+          <div class="radar is-scanning" aria-hidden="true"><span></span></div>
+          <div>
+            <h3>Scanning…</h3>
+            <p class="scan-steps"><span>heuristics</span><span>ml model</span><span>risk fusion</span></p>
+          </div>
+        </div>
+
+        <div id="service-error" class="panel service-error" role="alert" hidden>
+          <span class="error-symbol" aria-hidden="true">!</span>
+          <div>
+            <h3>Analysis unavailable</h3>
+            <p id="service-error-message"></p>
+          </div>
+        </div>
+
+        <article id="result-panel" class="result-panel" tabindex="-1" hidden>
+          <section id="risk-card" class="panel risk-card risk-low" aria-labelledby="risk-level">
+            <div class="dial-wrap">
+              <svg class="dial" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="dial-track" cx="60" cy="60" r="50"/>
+                <circle id="dial-fill" class="dial-fill" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="0 100"/>
+              </svg>
+              <div class="score-block" aria-label="Risk score">
+                <strong id="risk-score">0</strong>
+                <span>/ 100</span>
+              </div>
+            </div>
+            <div class="risk-copy">
+              <p class="result-label">Risk level</p>
+              <h3 id="risk-level">LOW</h3>
+              <p id="verdict" class="verdict">SAFE</p>
+              <div data-ui="plain-verdict" class="plain-verdict">
+                <strong data-ui="plain-title">No scam signs found</strong>
+                <span data-ui="plain-advice"></span>
+              </div>
+              <p id="result-summary" class="result-summary"></p>
+              <div
+                id="risk-meter"
+                class="risk-meter"
+                role="progressbar"
+                aria-label="Risk score"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <span id="risk-meter-fill"></span>
+              </div>
+            </div>
+            <div class="share-row">
+              <button data-ui="share-copy" class="button button-secondary" type="button">Copy warning for WhatsApp</button>
+              <button data-ui="share-save" class="button button-secondary" type="button">Save warning card</button>
+              <p data-ui="share-status" class="share-status" aria-live="polite"></p>
+            </div>
+            <aside id="safety-recommendation" class="recommendation" hidden>
+              <strong>Do this now</strong>
+              <p>
+                Don't tap the link or share any code. Contact the company yourself using
+                the number on their official website or app.
+              </p>
+            </aside>
+          </section>
+
+          <section id="replay-panel" class="panel replay-panel" aria-labelledby="replay-title" hidden>
+            <div class="section-heading compact">
+              <h3 id="replay-title">Scam Replay</h3>
+              <span id="replay-count" class="count-badge">0 risky phrases</span>
+            </div>
+            <p id="replay-text" class="replay"></p>
+            <p class="field-help">Highlighted words are what triggered the warnings below. Hover one to see why.</p>
+          </section>
+
+          <div class="result-grid">
+            <section class="panel evidence-panel" aria-labelledby="evidence-title">
+              <div class="section-heading compact">
+                <h3 id="evidence-title">Why this was flagged</h3>
+                <span id="indicator-count" class="count-badge">0 indicators</span>
+              </div>
+              <div id="indicator-list" class="indicator-list"></div>
+            </section>
+
+            <aside class="metadata-column">
+              <section class="panel metadata-panel" aria-labelledby="layers-title">
+                <h3 id="layers-title">Detection layers</h3>
+                <div id="layer-list" class="status-list"></div>
+              </section>
+              <section class="panel metadata-panel" aria-labelledby="coverage-title">
+                <h3 id="coverage-title">What was analyzed</h3>
+                <div id="coverage-list" class="status-list"></div>
+              </section>
+            </aside>
+          </div>
+        </article>
+      </section>
+
+      <section id="how" class="how" aria-labelledby="how-title">
+        <h2 id="how-title">How it decides</h2>
+        <ol class="pipeline">
+          <li><span>01</span><strong>Heuristics</strong><p>Urgency, credential requests, impersonation, risky link structure.</p></li>
+          <li><span>02</span><strong>ML model</strong><p>A text classifier trained on real phishing and normal messages.</p></li>
+          <li><span>03</span><strong>Semantic check</strong><p>Optional LLM reading of intent. Works without it.</p></li>
+          <li><span>04</span><strong>Risk fusion</strong><p>One score, one verdict, every reason listed.</p></li>
+        </ol>
+      </section>
+
+      <section id="clients" class="clients" aria-labelledby="clients-title">
+        <h2 id="clients-title">Same engine, everywhere you work</h2>
+        <div class="client-grid">
+          <div class="client"><strong>Web</strong><p>This page. Nothing is stored.</p></div>
+          <div class="client"><strong>Browser extension</strong><p>Scan the page you're on, selected text, or right-click any link.</p></div>
+          <div class="client"><strong>CLI</strong><p><code>cybersentinel analyze --text "…"</code> for scripts and SOC triage.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>CyberSentinel gives a risk assessment, not a guarantee of safety.</p>
+      <p>This page stores nothing. Optional semantic analysis may send message text to the configured provider.</p>
+    </footer>
+
+    <script src="ui.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

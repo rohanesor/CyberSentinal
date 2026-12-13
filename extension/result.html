@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CyberSentinel Analysis Result</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body class="result-body">
+    <main class="result-shell">
+      <header class="result-page-header">
+        <img class="brand-mark" src="icons/icon-48.png" alt="" width="32" height="32">
+        <div class="brand-copy">
+          <h1>Cyber<span>Sentinel</span></h1>
+          <p>explainable threat report</p>
+        </div>
+        <span class="badge">YOU STARTED THIS SCAN</span>
+      </header>
+
+      <section id="result-loading" class="result-page-card result-loading" aria-live="polite">
+        <div>
+          <span class="spinner" aria-hidden="true"></span>
+          <h1>Scanning…</h1>
+          <p>Waiting for the CyberSentinel API assessment.</p>
+        </div>
+      </section>
+
+      <section id="result-error" class="result-page-card result-error" role="alert" hidden>
+        <div>
+          <span class="error-icon" aria-hidden="true">!</span>
+          <h1>Couldn't finish the scan</h1>
+          <p id="result-error-message">This temporary analysis could not be completed.</p>
+          <button id="close-result-button" class="button button-secondary" type="button">
+            Close
+          </button>
+        </div>
+      </section>
+
+      <article id="result-content" class="result-page-card" tabindex="-1" hidden>
+        <p class="section-label">Scanned</p>
+        <p data-ui="result-target" class="result-target"></p>
+        <p data-ui="extraction" class="extraction-note"></p>
+
+        <section data-ui="risk" class="risk-summary risk-low" aria-labelledby="result-risk-heading">
+          <div data-ui="plain-verdict" class="plain-verdict">
+            <strong data-ui="plain-title">No scam signs found</strong>
+            <span data-ui="plain-advice"></span>
+          </div>
+
+          <div class="risk-header">
+            <div>
+              <p class="micro-label">RISK LEVEL</p>
+              <h2 id="result-risk-heading" data-ui="risk-level">LOW</h2>
+              <span data-ui="verdict" class="verdict">SAFE</span>
+            </div>
+            <div class="risk-score" aria-label="Risk score">
+              <strong data-ui="risk-score">0</strong>
+              <span>/100</span>
+            </div>
+          </div>
+          <div
+            data-ui="meter"
+            class="risk-meter"
+            role="progressbar"
+            aria-label="Risk score"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <span data-ui="meter-fill"></span>
+          </div>
+          <p data-ui="summary" class="result-summary"></p>
+          <aside data-ui="recommendation" class="recommendation" hidden>
+            <strong>Do this now</strong>
+            <p>
+              Do not enter credentials or follow the link. Verify the request through
+              an official, independently obtained channel.
+            </p>
+          </aside>
+        </section>
+
+        <section data-ui="replay-section" class="result-section replay-section" aria-labelledby="report-replay-heading" hidden>
+          <h2 id="report-replay-heading" class="section-label">Scam Replay · risky words</h2>
+          <p data-ui="replay" class="replay"></p>
+          <div data-ui="snippets" class="snippets"></div>
+          
+        </section>
+
+        <section class="result-section" aria-labelledby="report-findings-heading">
+          <h2 id="report-findings-heading" class="section-label">Why this was flagged</h2>
+          <div data-ui="indicators" class="findings"></div>
+        </section>
+
+        <section class="result-section" aria-labelledby="report-layers-heading">
+          <h2 id="report-layers-heading" class="section-label">Detection layers</h2>
+          <div data-ui="layers" class="layer-list"></div>
+        </section>
+        <section class="result-section share-section" aria-labelledby="report-share-heading">
+          <h2 id="report-share-heading" class="section-label">Warn someone</h2>
+          <div class="share-actions">
+            <button data-ui="share-copy" class="button button-secondary" type="button">Copy warning</button>
+            <button data-ui="share-save" class="button button-secondary" type="button">Save card</button>
+          </div>
+          <p data-ui="share-status" class="share-status" aria-live="polite"></p>
+        </section>
+      </article>
+
+      <div data-ui="announcer" class="sr-only" aria-live="polite"></div>
+    </main>
+
+    <script src="ui.js"></script>
+    <script src="result.js"></script>
+  </body>
+</html>

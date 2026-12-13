@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CyberSentinel</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body class="popup-body">
+    <header class="extension-header">
+      <img class="brand-mark" src="icons/icon-48.png" alt="" width="32" height="32">
+      <div class="brand-copy">
+        <h1>Cyber<span>Sentinel</span></h1>
+        <p>phishing &amp; scam check</p>
+      </div>
+      <div id="service-status" class="service-status status-checking" role="status">
+        <span aria-hidden="true"></span>
+        <strong id="service-status-text">CHECKING</strong>
+      </div>
+    </header>
+
+    <main class="popup-main">
+      <section id="scan-view" aria-labelledby="page-heading">
+        <div class="mode-tabs" role="tablist" aria-label="What to check">
+          <button id="mode-page" class="mode-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="page-panel">This page</button>
+          <button id="mode-message" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="message-panel">Check a message</button>
+        </div>
+
+        <div id="page-panel" class="mode-panel" role="tabpanel" aria-labelledby="mode-page">
+        <button id="circle-button" class="circle-cta" type="button" disabled>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-3.1-6.6"/><path d="M17.5 3.5l.2 2.4-2.4.3"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>
+          <span><strong>Circle to Check</strong><small>Draw around any message or link on this page · Alt+Shift+S</small></span>
+        </button>
+        <p class="section-label">Current page</p>
+        <h2 id="page-heading" class="target-heading">Is this page safe?</h2>
+        <p id="current-target" class="target-url" title="">Reading active tab…</p>
+
+        <button id="scan-page-button" class="button button-primary" type="button" disabled>
+          <span>Scan this page</span>
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <div class="privacy-note">
+          <strong>You stay in control</strong>
+          <p>
+            Only scans when you click. Reads visible text and the URL — never passwords, form values or cookies.
+          </p>
+        </div>
+        <p class="context-hint">
+          Tip: select text or right-click any link → CyberSentinel.
+        </p>
+        </div>
+
+        <div id="message-panel" class="mode-panel" role="tabpanel" aria-labelledby="mode-message" hidden>
+          <label class="section-label" for="message-input">Paste the SMS, WhatsApp or email</label>
+          <textarea id="message-input" class="message-input" rows="6" maxlength="50000" spellcheck="false" placeholder="e.g. Your KYC is expired. Update now or your account will be blocked…"></textarea>
+          <button id="scan-message-button" class="button button-primary" type="button">
+            <span>Check message</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <p class="context-hint">Nothing you paste is saved. It's checked once and forgotten.</p>
+        </div>
+      </section>
+
+      <section id="loading-view" class="state-view" aria-live="polite" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <h2>Scanning…</h2>
+        <p>Waiting for the CyberSentinel API assessment.</p>
+      </section>
+
+      <section id="error-view" class="state-view error-view" role="alert" hidden>
+        <span class="error-icon" aria-hidden="true">!</span>
+        <h2>Couldn't finish the scan</h2>
+        <p id="error-message">CyberSentinel could not complete this analysis.</p>
+        <button id="try-again-button" class="button button-secondary" type="button">
+          Try again
+        </button>
+      </section>
+
+      <section id="result-view" aria-labelledby="result-heading" hidden>
+        <p class="section-label">Result</p>
+        <p data-ui="result-target" class="result-target"></p>
+        <p data-ui="extraction" class="extraction-note"></p>
+
+        <article data-ui="risk" class="risk-summary risk-low">
+          <div data-ui="plain-verdict" class="plain-verdict">
+            <strong data-ui="plain-title">No scam signs found</strong>
+            <span data-ui="plain-advice"></span>
+          </div>
+
+          <div class="risk-header">
+            <div>
+              <p class="micro-label">RISK LEVEL</p>
+              <h2 id="result-heading" data-ui="risk-level">LOW</h2>
+              <span data-ui="verdict" class="verdict">SAFE</span>
+            </div>
+            <div class="risk-score" aria-label="Risk score">
+              <strong data-ui="risk-score">0</strong>
+              <span>/100</span>
+            </div>
+          </div>
+          <div
+            data-ui="meter"
+            class="risk-meter"
+            role="progressbar"
+            aria-label="Risk score"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <span data-ui="meter-fill"></span>
+          </div>
+          <p data-ui="summary" class="result-summary"></p>
+          <aside data-ui="recommendation" class="recommendation" hidden>
+            <strong>Do this now</strong>
+            <p>Don't enter passwords or codes. Contact the company through its official app or website.</p>
+          </aside>
+        </article>
+
+        <section data-ui="replay-section" class="result-section replay-section" aria-labelledby="replay-heading" hidden>
+          <h2 id="replay-heading" class="section-label">Scam Replay · risky words</h2>
+          <p data-ui="replay" class="replay"></p>
+          <div data-ui="snippets" class="snippets"></div>
+          <button id="highlight-button" data-ui="highlight" class="button button-primary highlight-button" type="button">Highlight on this page</button>
+        </section>
+
+        <section class="result-section" aria-labelledby="findings-heading">
+          <h2 id="findings-heading" class="section-label">Why this was flagged</h2>
+          <div data-ui="indicators" class="findings"></div>
+        </section>
+
+        <section class="result-section" aria-labelledby="layers-heading">
+          <h2 id="layers-heading" class="section-label">Detection layers</h2>
+          <div data-ui="layers" class="layer-list"></div>
+        </section>
+
+        <section class="result-section share-section" aria-labelledby="share-heading">
+          <h2 id="share-heading" class="section-label">Warn someone</h2>
+          <div class="share-actions">
+            <button data-ui="share-copy" class="button button-secondary" type="button">Copy warning</button>
+            <button data-ui="share-save" class="button button-secondary" type="button">Save card</button>
+          </div>
+          <p data-ui="share-status" class="share-status" aria-live="polite"></p>
+        </section>
+
+        <button id="scan-again-button" class="button button-secondary" type="button">
+          Scan again
+        </button>
+      </section>
+
+      <div data-ui="announcer" class="sr-only" aria-live="polite"></div>
+    </main>
+
+    <footer class="extension-footer">
+      <span>DETECT · EXPLAIN</span>
+      <span>NO AUTOMATIC BLOCKING</span>
+    </footer>
+
+    <script src="ui.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

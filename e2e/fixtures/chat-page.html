@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Messages</title>
+    <style>
+      body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #f2f2f2; }
+      main { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; padding: 60px 40px; }
+      .bubble { background: #fff; border-radius: 14px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+      .from { font-weight: 700; margin-bottom: 6px; }
+      .empty { height: 160px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section id="scam" class="bubble">
+        <div class="from">VK-SBIBNK</div>
+        <p>Dear customer, your SBI KYC is expired. Update your KYC today or your account will be suspended.
+          Click <a href="http://sbi-kyc-update.xyz/login">sbi-kyc-update.xyz/login</a> immediately.</p>
+        <label>Reply code <input id="otp" value="SECRET-OTP-123"></label>
+      </section>
+      <section id="normal" class="bubble">
+        <div class="from">Amma</div>
+        <p>Reached home safely. Dinner is at 8, bring curd on the way please.</p>
+      </section>
+      <div id="empty" class="empty"></div>
+    </main>
+  </body>
+</html>

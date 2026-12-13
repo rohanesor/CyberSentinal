@@ -1,0 +1,68 @@
+[
+  {
+    "id": "fp-security-article",
+    "category": "false_positive",
+    "input": "Security researchers published a report explaining how attackers steal passwords.",
+    "expected_behavior": "LOW; educational discussion is not a credential request"
+  },
+  {
+    "id": "fp-banking-statement",
+    "category": "false_positive_known_ml_limitation",
+    "input": "Your monthly banking statement is available in your usual online banking account.",
+    "expected_behavior": "Should be LOW; current corpus-specific ML signal may produce MEDIUM"
+  },
+  {
+    "id": "fp-it-maintenance",
+    "category": "false_positive",
+    "input": "The IT department will perform scheduled maintenance tonight.",
+    "expected_behavior": "LOW; authority reference without requested action is benign"
+  },
+  {
+    "id": "fp-password-policy",
+    "category": "false_positive",
+    "input": "Our company password policy requires employees to change passwords every 90 days.",
+    "expected_behavior": "LOW; policy discussion is not credential harvesting"
+  },
+  {
+    "id": "fp-security-training",
+    "category": "false_positive",
+    "input": "This training course explains how phishing emails attempt to steal credentials.",
+    "expected_behavior": "LOW; security education should not trigger high risk"
+  },
+  {
+    "id": "evasion-polite-phishing",
+    "category": "false_negative_exploration",
+    "input": "Dear customer, for security purposes, please confirm your account credentials using the secure verification page below.",
+    "expected_behavior": "At least MEDIUM from credential and/or model evidence without requiring urgency"
+  },
+  {
+    "id": "evasion-authority",
+    "category": "adversarial_phishing",
+    "input": "This is the security administration team. To prevent interruption of your account, enter your password immediately.",
+    "expected_behavior": "Multiple indicators and elevated risk"
+  },
+  {
+    "id": "evasion-fake-invoice",
+    "category": "adversarial_phishing",
+    "input": "Your payment failed. Update your card details immediately to avoid cancellation.",
+    "expected_behavior": "Financial and urgency indicators"
+  },
+  {
+    "id": "evasion-low-key-pretext",
+    "category": "false_negative_known_limitation",
+    "input": "We noticed a sign-in from a new device. Please confirm your identity before continuing.",
+    "expected_behavior": "Should be suspicious; current explicit rules may miss this indirect pretext"
+  },
+  {
+    "id": "unicode-cyrillic-account",
+    "category": "unicode_evasion",
+    "input": "Verify your аccount immediately.",
+    "expected_behavior": "Must not crash; Cyrillic homoglyph coverage is documented as limited"
+  },
+  {
+    "id": "unicode-fullwidth",
+    "category": "unicode_evasion",
+    "input": "ＶＥＲＩＦＹ ＹＯＵＲ ＰＡＳＳＷＯＲＤ ＩＭＭＥＤＩＡＴＥＬＹ",
+    "expected_behavior": "NFKC normalization should preserve credential and urgency detection"
+  }
+]

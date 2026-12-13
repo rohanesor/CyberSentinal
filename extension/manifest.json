@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "CyberSentinel",
+  "version": "0.8.0",
+  "description": "Check a page, selected text or a link for phishing and scams — with the reasons explained.",
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "scripting",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://kldiu1rxb5.execute-api.us-east-1.amazonaws.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CyberSentinel — Scan this page",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "commands": {
+    "circle-to-check": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Circle anything on the page to check it for scams"
+    }
+  }
+}

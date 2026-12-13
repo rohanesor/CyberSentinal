@@ -1,0 +1,18 @@
+{
+  "source": {
+    "tesseract.js": "7.0.0",
+    "tesseract.js-core": "7.0.0 (tesseract-core-simd-lstm.wasm.js only)",
+    "@tesseract.js-data/eng|hin|tam": "1.0.0 (4.0.0_best_int)"
+  },
+  "license": "Apache-2.0",
+  "files": {
+    "LICENSE-tesseract.js.md": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "tesseract.min.js": "000c27d9cd0def655f77b36c72a389c0ab13793aa31cb4d7aab56d09c0afbc7e",
+    "worker.min.js": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+    "lang/eng.traineddata.gz": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+    "lang/hin.traineddata.gz": "f3b6a0d320df38d886178cdd727b90dbf9df3db053adb32bd9cf73f0463cda07",
+    "lang/tam.traineddata.gz": "2c4b255ede87931cb56c20a5b2b8e2cda4913e34fb3e4957f9b9e04ea069ff21",
+    "core/LICENSE": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+    "core/tesseract-core-simd-lstm.wasm.js": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38"
+  }
+}

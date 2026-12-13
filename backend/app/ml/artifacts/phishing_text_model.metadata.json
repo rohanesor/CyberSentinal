@@ -1,0 +1,55 @@
+{
+  "accuracy": 0.9862974593205823,
+  "benign_samples": 10977,
+  "class_ratio_majority_to_minority": 1.6794675642594858,
+  "class_weight": null,
+  "configuration": {
+    "character_max_features": 40000,
+    "character_ngram_range": [
+      3,
+      5
+    ],
+    "imbalance_ratio_threshold": 2.0,
+    "max_iterations": 1000,
+    "min_document_frequency": 2,
+    "random_state": 42,
+    "test_size": 0.2,
+    "word_max_features": 30000,
+    "word_ngram_range": [
+      1,
+      2
+    ]
+  },
+  "conflicting_text_groups_removed": 1,
+  "confusion_matrix": {
+    "labels": [
+      "benign",
+      "phishing"
+    ],
+    "values": [
+      [
+        2179,
+        17
+      ],
+      [
+        31,
+        1276
+      ]
+    ]
+  },
+  "dataset": "Kaggle Phishing Email Detection",
+  "dataset_source": "https://www.kaggle.com/datasets/subhajournal/phishingemails",
+  "duplicate_rows_removed": 1118,
+  "empty_rows_removed": 19,
+  "f1": 0.9815384615384616,
+  "model_type": "Combined word/character TF-IDF + Logistic Regression",
+  "phishing_samples": 6536,
+  "precision": 0.9868522815158546,
+  "random_state": 42,
+  "recall": 0.9762815608263198,
+  "source_rows": 18650,
+  "test_samples": 3503,
+  "test_split": 0.2,
+  "total_samples": 17513,
+  "training_samples": 14010
+}
